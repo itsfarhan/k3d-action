@@ -4,11 +4,11 @@ on: [workflow_dispatch, push]
 
 jobs:
   test-k8s-matrix:
-    name: Test k8s versions for DTR compliance
+    name: Test k8s versions 
     runs-on: ubuntu-24.04
     strategy:
       matrix:
-        k8s-version: ["v1.32.9-k3s1", "v1.33.5-k3s1", "v1.34.1-k3s1"]
+        k8s-version: ["v1.31.13-k3s1", "v1.30.14-k3s1", "v1.29.10-k3s1"]
     steps:
       - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
       - uses: ./
