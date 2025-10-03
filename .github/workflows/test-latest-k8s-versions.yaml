@@ -10,7 +10,7 @@ jobs:
       matrix:
         k8s-version: ["v1.32.9-k3s1", "v1.33.5-k3s1", "v1.34.1-k3s1"]
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
       - uses: ./
         name: "Test k8s ${{ matrix.k8s-version }}"
         with:
