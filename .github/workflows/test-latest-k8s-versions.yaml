@@ -1,0 +1,27 @@
+name: Test Latest Kubernetes Versions
+
+on: [workflow_dispatch, push]
+
+jobs:
+  test-k8s-matrix:
+    name: Test k8s versions for DTR compliance
+    runs-on: ubuntu-20.04
+    strategy:
+      matrix:
+        k8s-version: ["v1.32.9-k3s1", "v1.33.5-k3s1", "v1.34.1-k3s1"]
+    steps:
+      - uses: actions/checkout@v2
+      - uses: ./
+        name: "Test k8s ${{ matrix.k8s-version }}"
+        with:
+          cluster-name: "test-k8s-${{ matrix.k8s-version }}"
+          args: >-
+            --image docker.io/rancher/k3s:${{ matrix.k8s-version }}
+            --agents 1
+            --no-lb
+            --k3s-arg "--no-deploy=traefik,servicelb,metrics-server@server:*"
+      - name: Verify cluster
+        run: |
+          k3d version | grep v5.8.3
+          kubectl version --short
+          kubectl get nodes -o wide

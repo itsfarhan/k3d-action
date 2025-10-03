@@ -25,7 +25,7 @@ CYAN=
 RED=
 NC=
 K3D_URL=https://raw.githubusercontent.com/k3d-io/k3d/main/install.sh
-DEFAULT_K3D_VERSION=v5.4.6
+DEFAULT_K3D_VERSION=v5.8.3
 
 #######################
 #
@@ -65,10 +65,18 @@ deploy(){
     fi
 
     echo -e "${YELLOW}Downloading ${CYAN}k3d@${k3dVersion} ${NC}see: ${K3D_URL}"
-    curl --silent --fail ${K3D_URL} | TAG=${k3dVersion} bash
+    if ! curl --silent --fail ${K3D_URL} | TAG=${k3dVersion} bash; then
+        panic "Failed to download/install k3d ${k3dVersion}"
+    fi
 
-    echo -e "\existing_network${YELLOW}Deploy cluster ${CYAN}$name ${NC}"
-    eval "k3d cluster create $name --wait $arguments"
+    if ! command -v k3d &> /dev/null; then
+        panic "k3d installation failed"
+    fi
+
+    echo -e "${YELLOW}Deploy cluster ${CYAN}$name ${NC}"
+    if ! eval "k3d cluster create $name --wait $arguments"; then
+        panic "Failed to create cluster $name"
+    fi
     wait_for_nodes
 }
 
